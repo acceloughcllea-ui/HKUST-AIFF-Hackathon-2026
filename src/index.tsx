@@ -9,7 +9,6 @@ app.use('/static/*', serveStatic())
 // API endpoint for contact form
 app.post('/api/contact', async (c) => {
   const body = await c.req.json()
-  // In production, you would send this to a database or email service
   console.log('Contact form submission:', body)
   return c.json({ success: true, message: 'Thank you for your message!' })
 })
@@ -18,22 +17,22 @@ app.post('/api/contact', async (c) => {
 app.get('/', (c) => {
   return c.html(`
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AIFF Hackathon 2026 | 香港科技大学 AI 电影节黑客松</title>
-    <meta name="description" content="AIFF Hackathon 2026 - 第二届香港科技大学AI电影节黑客松，面向K12学生的36小时AI电影创作挑战赛">
+    <title>AIFF Hackathon 2026 | HKUST AI Film Festival Hackathon</title>
+    <meta name="description" content="AIFF Hackathon 2026 - The 2nd HKUST AI Film Festival Hackathon. A 36-hour AI filmmaking challenge for K12 students in Hong Kong.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
               'orbitron': ['Orbitron', 'sans-serif'],
-              'noto': ['Noto Sans SC', 'sans-serif'],
+              'inter': ['Inter', 'sans-serif'],
             },
             colors: {
               'cyber-blue': '#00d4ff',
@@ -65,7 +64,7 @@ app.get('/', (c) => {
       }
       
       body {
-        font-family: 'Noto Sans SC', sans-serif;
+        font-family: 'Inter', sans-serif;
         background: #0a0a1a;
         color: white;
         overflow-x: hidden;
@@ -271,13 +270,13 @@ app.get('/', (c) => {
                 
                 <!-- Desktop Navigation -->
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="#about" class="text-white/80 hover:text-cyber-blue transition-colors">关于活动</a>
-                    <a href="#timeline" class="text-white/80 hover:text-cyber-blue transition-colors">时间线</a>
-                    <a href="#workshops" class="text-white/80 hover:text-cyber-blue transition-colors">工作坊</a>
-                    <a href="#hackathon" class="text-white/80 hover:text-cyber-blue transition-colors">主赛事</a>
-                    <a href="#partners" class="text-white/80 hover:text-cyber-blue transition-colors">合作伙伴</a>
+                    <a href="#about" class="text-white/80 hover:text-cyber-blue transition-colors">About</a>
+                    <a href="#timeline" class="text-white/80 hover:text-cyber-blue transition-colors">Timeline</a>
+                    <a href="#workshops" class="text-white/80 hover:text-cyber-blue transition-colors">Workshops</a>
+                    <a href="#hackathon" class="text-white/80 hover:text-cyber-blue transition-colors">Hackathon</a>
+                    <a href="#partners" class="text-white/80 hover:text-cyber-blue transition-colors">Partners</a>
                     <a href="#register" class="neon-btn px-6 py-2 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-full font-semibold hover:shadow-lg hover:shadow-cyber-blue/50 transition-all">
-                        立即报名
+                        Register Now
                     </a>
                 </div>
                 
@@ -295,13 +294,13 @@ app.get('/', (c) => {
                     <i class="fas fa-times"></i>
                 </button>
                 <div class="mt-12 flex flex-col space-y-6">
-                    <a href="#about" class="text-white/80 hover:text-cyber-blue transition-colors">关于活动</a>
-                    <a href="#timeline" class="text-white/80 hover:text-cyber-blue transition-colors">时间线</a>
-                    <a href="#workshops" class="text-white/80 hover:text-cyber-blue transition-colors">工作坊</a>
-                    <a href="#hackathon" class="text-white/80 hover:text-cyber-blue transition-colors">主赛事</a>
-                    <a href="#partners" class="text-white/80 hover:text-cyber-blue transition-colors">合作伙伴</a>
+                    <a href="#about" class="text-white/80 hover:text-cyber-blue transition-colors">About</a>
+                    <a href="#timeline" class="text-white/80 hover:text-cyber-blue transition-colors">Timeline</a>
+                    <a href="#workshops" class="text-white/80 hover:text-cyber-blue transition-colors">Workshops</a>
+                    <a href="#hackathon" class="text-white/80 hover:text-cyber-blue transition-colors">Hackathon</a>
+                    <a href="#partners" class="text-white/80 hover:text-cyber-blue transition-colors">Partners</a>
                     <a href="#register" class="neon-btn px-6 py-3 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-full font-semibold text-center">
-                        立即报名
+                        Register Now
                     </a>
                 </div>
             </div>
@@ -323,7 +322,7 @@ app.get('/', (c) => {
             <!-- Event Badge -->
             <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8 animate-fade-up">
                 <span class="w-2 h-2 rounded-full bg-cyber-green animate-pulse mr-2"></span>
-                <span class="text-sm text-white/80">2026年3月 · 香港科技大学</span>
+                <span class="text-sm text-white/80">March 2026 · HKUST Campus</span>
             </div>
             
             <!-- Main Title -->
@@ -339,29 +338,29 @@ app.get('/', (c) => {
                 CREATE · COLLABORATE · COMPETE
             </p>
             <p class="text-lg md:text-xl text-white/70 mb-12 max-w-3xl mx-auto animate-fade-up">
-                第二届香港科技大学 AI 电影节黑客松<br>
-                <span class="text-cyber-pink">36小时</span> · <span class="text-cyber-blue">AI电影创作</span> · <span class="text-cyber-purple">青年视角</span>
+                The 2nd HKUST AI Film Festival Hackathon<br>
+                <span class="text-cyber-pink">36 Hours</span> · <span class="text-cyber-blue">AI Filmmaking</span> · <span class="text-cyber-purple">Youth Perspective</span>
             </p>
             
             <!-- Countdown Timer -->
             <div class="mb-12 animate-fade-up">
-                <p class="text-white/60 mb-4 text-sm uppercase tracking-wider">距离黑客松主赛开始</p>
+                <p class="text-white/60 mb-4 text-sm uppercase tracking-wider">Countdown to Hackathon</p>
                 <div id="countdown" class="flex justify-center gap-4 md:gap-6">
                     <div class="countdown-digit rounded-xl p-4 md:p-6 min-w-[80px] md:min-w-[100px]">
                         <div id="days" class="font-orbitron text-3xl md:text-5xl font-bold text-cyber-blue">00</div>
-                        <div class="text-xs md:text-sm text-white/60 mt-1">天</div>
+                        <div class="text-xs md:text-sm text-white/60 mt-1">Days</div>
                     </div>
                     <div class="countdown-digit rounded-xl p-4 md:p-6 min-w-[80px] md:min-w-[100px]">
                         <div id="hours" class="font-orbitron text-3xl md:text-5xl font-bold text-cyber-purple">00</div>
-                        <div class="text-xs md:text-sm text-white/60 mt-1">时</div>
+                        <div class="text-xs md:text-sm text-white/60 mt-1">Hours</div>
                     </div>
                     <div class="countdown-digit rounded-xl p-4 md:p-6 min-w-[80px] md:min-w-[100px]">
                         <div id="minutes" class="font-orbitron text-3xl md:text-5xl font-bold text-cyber-pink">00</div>
-                        <div class="text-xs md:text-sm text-white/60 mt-1">分</div>
+                        <div class="text-xs md:text-sm text-white/60 mt-1">Minutes</div>
                     </div>
                     <div class="countdown-digit rounded-xl p-4 md:p-6 min-w-[80px] md:min-w-[100px]">
                         <div id="seconds" class="font-orbitron text-3xl md:text-5xl font-bold text-cyber-green">00</div>
-                        <div class="text-xs md:text-sm text-white/60 mt-1">秒</div>
+                        <div class="text-xs md:text-sm text-white/60 mt-1">Seconds</div>
                     </div>
                 </div>
             </div>
@@ -369,10 +368,10 @@ app.get('/', (c) => {
             <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up">
                 <a href="#register" class="neon-btn px-8 py-4 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-full font-bold text-lg hover:shadow-lg hover:shadow-cyber-blue/50 transition-all transform hover:scale-105">
-                    <i class="fas fa-rocket mr-2"></i>立即报名
+                    <i class="fas fa-rocket mr-2"></i>Register Now
                 </a>
                 <a href="#about" class="px-8 py-4 border-2 border-white/30 rounded-full font-bold text-lg hover:bg-white/10 hover:border-cyber-blue transition-all">
-                    <i class="fas fa-info-circle mr-2"></i>了解更多
+                    <i class="fas fa-info-circle mr-2"></i>Learn More
                 </a>
             </div>
         </div>
@@ -391,10 +390,10 @@ app.get('/', (c) => {
             <!-- Section Header -->
             <div class="text-center mb-16">
                 <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4">
-                    <span class="gradient-text">关于活动</span>
+                    <span class="gradient-text">About The Event</span>
                 </h2>
                 <p class="text-white/60 text-lg max-w-2xl mx-auto">
-                    AI 镜观香港：青年视角中的城市叙事
+                    AI Mirroring Hong Kong: Urban Narratives through Youth Perspective
                 </p>
             </div>
             
@@ -402,19 +401,19 @@ app.get('/', (c) => {
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
                 <div class="text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 card-hover">
                     <div class="font-orbitron text-4xl md:text-5xl font-bold text-cyber-blue mb-2">36</div>
-                    <div class="text-white/60">小时创作挑战</div>
+                    <div class="text-white/60">Hours of Creation</div>
                 </div>
                 <div class="text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 card-hover">
                     <div class="font-orbitron text-4xl md:text-5xl font-bold text-cyber-purple mb-2">300+</div>
-                    <div class="text-white/60">预计参与人数</div>
+                    <div class="text-white/60">Expected Participants</div>
                 </div>
                 <div class="text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 card-hover">
                     <div class="font-orbitron text-4xl md:text-5xl font-bold text-cyber-pink mb-2">3</div>
-                    <div class="text-white/60">场专业工作坊</div>
+                    <div class="text-white/60">Professional Workshops</div>
                 </div>
                 <div class="text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 card-hover">
                     <div class="font-orbitron text-4xl md:text-5xl font-bold text-cyber-green mb-2">10</div>
-                    <div class="text-white/60">支精英团队</div>
+                    <div class="text-white/60">Elite Teams</div>
                 </div>
             </div>
             
@@ -422,13 +421,13 @@ app.get('/', (c) => {
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div class="space-y-6">
                     <h3 class="text-2xl md:text-3xl font-bold text-white">
-                        用 AI 讲述<span class="text-cyber-blue">香港故事</span>
+                        Tell <span class="text-cyber-blue">Hong Kong Stories</span> with AI
                     </h3>
                     <p class="text-white/70 leading-relaxed">
-                        AIFF Hackathon 2026 是一项面向香港 K12 学生的非营利教育活动，作为香港科技大学 AI 电影节（AIFF）的联动系列活动。我们致力于通过生成式 AI 工具让学生体验电影创作全流程，培养创造力与协作能力。
+                        AIFF Hackathon 2026 is a non-profit educational event designed for K12 students in Hong Kong. As part of the HKUST AI Film Festival (AIFF) series, we are committed to enabling students to experience the entire filmmaking process using generative AI tools, cultivating creativity and collaboration skills.
                     </p>
                     <p class="text-white/70 leading-relaxed">
-                        本次黑客松主题为<span class="text-cyber-pink font-semibold">「AI 镜观香港：青年视角中的城市叙事」</span>，希望参赛者能够以青年独特的视角，运用 AI 技术，讲述属于这座城市的故事。
+                        This year's theme is <span class="text-cyber-pink font-semibold">"AI Mirroring Hong Kong: Urban Narratives through Youth Perspective"</span>. We hope participants will use their unique youth perspective and AI technology to tell stories that belong to this city.
                     </p>
                     
                     <!-- Features -->
@@ -438,8 +437,8 @@ app.get('/', (c) => {
                                 <i class="fas fa-graduation-cap text-cyber-blue"></i>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-white">专业培训</h4>
-                                <p class="text-sm text-white/60">三场系统工作坊</p>
+                                <h4 class="font-semibold text-white">Pro Training</h4>
+                                <p class="text-sm text-white/60">3 systematic workshops</p>
                             </div>
                         </div>
                         <div class="flex items-start space-x-3">
@@ -447,8 +446,8 @@ app.get('/', (c) => {
                                 <i class="fas fa-trophy text-cyber-purple"></i>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-white">电影节展映</h4>
-                                <p class="text-sm text-white/60">获奖作品五月展出</p>
+                                <h4 class="font-semibold text-white">Film Festival</h4>
+                                <p class="text-sm text-white/60">Winners screened in May</p>
                             </div>
                         </div>
                         <div class="flex items-start space-x-3">
@@ -456,8 +455,8 @@ app.get('/', (c) => {
                                 <i class="fas fa-users text-cyber-pink"></i>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-white">导师指导</h4>
-                                <p class="text-sm text-white/60">业界专家全程陪伴</p>
+                                <h4 class="font-semibold text-white">Expert Mentors</h4>
+                                <p class="text-sm text-white/60">Industry pros guidance</p>
                             </div>
                         </div>
                         <div class="flex items-start space-x-3">
@@ -465,8 +464,8 @@ app.get('/', (c) => {
                                 <i class="fas fa-plane text-cyber-green"></i>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-white">北京决赛</h4>
-                                <p class="text-sm text-white/60">优胜队伍推荐参赛</p>
+                                <h4 class="font-semibold text-white">BJIFF Finals</h4>
+                                <p class="text-sm text-white/60">Winners recommended</p>
                             </div>
                         </div>
                     </div>
@@ -484,7 +483,7 @@ app.get('/', (c) => {
                             </div>
                             <div class="relative z-10 text-center p-8">
                                 <i class="fas fa-video text-6xl md:text-8xl text-white/20 mb-4"></i>
-                                <p class="text-white/60 font-orbitron text-lg">AI × 电影 × 香港</p>
+                                <p class="text-white/60 font-orbitron text-lg">AI × FILM × HONG KONG</p>
                             </div>
                         </div>
                     </div>
@@ -507,9 +506,9 @@ app.get('/', (c) => {
             <!-- Section Header -->
             <div class="text-center mb-16">
                 <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4">
-                    <span class="gradient-text">活动时间线</span>
+                    <span class="gradient-text">Event Timeline</span>
                 </h2>
-                <p class="text-white/60 text-lg">从工作坊到电影节，完整的创作之旅</p>
+                <p class="text-white/60 text-lg">From workshops to film festival, the complete creative journey</p>
             </div>
             
             <!-- Timeline -->
@@ -522,21 +521,21 @@ app.get('/', (c) => {
                     <!-- Phase 1: Bootcamp -->
                     <div class="timeline-item relative flex flex-col md:flex-row items-start md:items-center">
                         <div class="flex-1 md:text-right md:pr-12 pl-12 md:pl-0">
-                            <div class="inline-block px-4 py-1 rounded-full bg-cyber-blue/20 text-cyber-blue text-sm mb-2">第一阶段</div>
-                            <h3 class="text-2xl font-bold text-white mb-2">训练营 The Bootcamp</h3>
-                            <p class="text-white/60 mb-4">通过系列工作坊培训并选拔参赛团队</p>
+                            <div class="inline-block px-4 py-1 rounded-full bg-cyber-blue/20 text-cyber-blue text-sm mb-2">Phase 1</div>
+                            <h3 class="text-2xl font-bold text-white mb-2">The Bootcamp</h3>
+                            <p class="text-white/60 mb-4">Training and team selection through workshop series</p>
                             <div class="space-y-2 text-sm text-white/70">
                                 <div class="flex items-center md:justify-end gap-2">
-                                    <span>工作坊 I：AI 技术基础</span>
-                                    <span class="px-2 py-0.5 rounded bg-white/10">3月1日</span>
+                                    <span>Workshop I: AI Technical Basics</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/10">Mar 1</span>
                                 </div>
                                 <div class="flex items-center md:justify-end gap-2">
-                                    <span>工作坊 II：进阶工作流</span>
-                                    <span class="px-2 py-0.5 rounded bg-white/10">3月8日</span>
+                                    <span>Workshop II: Advanced Workflow</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/10">Mar 8</span>
                                 </div>
                                 <div class="flex items-center md:justify-end gap-2">
-                                    <span>工作坊 III：创意叙事与选拔</span>
-                                    <span class="px-2 py-0.5 rounded bg-white/10">3月15日</span>
+                                    <span>Workshop III: Creative Storytelling & Selection</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/10">Mar 15</span>
                                 </div>
                             </div>
                         </div>
@@ -553,21 +552,21 @@ app.get('/', (c) => {
                             <i class="fas fa-code text-white text-sm"></i>
                         </div>
                         <div class="flex-1 md:pl-12 pl-12">
-                            <div class="inline-block px-4 py-1 rounded-full bg-cyber-purple/20 text-cyber-purple text-sm mb-2">第二阶段</div>
-                            <h3 class="text-2xl font-bold text-white mb-2">黑客松主赛 The Hackathon</h3>
-                            <p class="text-white/60 mb-4">36小时限时创作挑战</p>
+                            <div class="inline-block px-4 py-1 rounded-full bg-cyber-purple/20 text-cyber-purple text-sm mb-2">Phase 2</div>
+                            <h3 class="text-2xl font-bold text-white mb-2">The Hackathon</h3>
+                            <p class="text-white/60 mb-4">36-hour intensive creation challenge</p>
                             <div class="p-4 rounded-xl bg-white/5 border border-white/10">
                                 <div class="flex items-center gap-4 mb-3">
                                     <i class="fas fa-calendar text-cyber-purple"></i>
-                                    <span class="text-white">2026年3月28-29日（周六-日）</span>
+                                    <span class="text-white">March 28-29, 2026 (Sat-Sun)</span>
                                 </div>
                                 <div class="flex items-center gap-4 mb-3">
                                     <i class="fas fa-map-marker-alt text-cyber-purple"></i>
-                                    <span class="text-white">香港科技大学 Tsang Shiu Tim Art Hall</span>
+                                    <span class="text-white">HKUST Tsang Shiu Tim Art Hall</span>
                                 </div>
                                 <div class="flex items-center gap-4">
                                     <i class="fas fa-users text-cyber-purple"></i>
-                                    <span class="text-white">约10支精英团队同台竞技</span>
+                                    <span class="text-white">~10 elite teams competing</span>
                                 </div>
                             </div>
                         </div>
@@ -576,16 +575,16 @@ app.get('/', (c) => {
                     <!-- Phase 3: Screening -->
                     <div class="timeline-item relative flex flex-col md:flex-row items-start md:items-center">
                         <div class="flex-1 md:text-right md:pr-12 pl-12 md:pl-0">
-                            <div class="inline-block px-4 py-1 rounded-full bg-cyber-pink/20 text-cyber-pink text-sm mb-2">第三阶段</div>
-                            <h3 class="text-2xl font-bold text-white mb-2">成果展映 The Screening</h3>
-                            <p class="text-white/60 mb-4">获奖作品在 AIFF 电影节正式展映</p>
+                            <div class="inline-block px-4 py-1 rounded-full bg-cyber-pink/20 text-cyber-pink text-sm mb-2">Phase 3</div>
+                            <h3 class="text-2xl font-bold text-white mb-2">The Screening</h3>
+                            <p class="text-white/60 mb-4">Winning films officially premiered at AIFF Film Festival</p>
                             <div class="space-y-2 text-sm text-white/70">
                                 <div class="flex items-center md:justify-end gap-2">
-                                    <span>AIFF 2026 电影节</span>
-                                    <span class="px-2 py-0.5 rounded bg-white/10">5月16-17日</span>
+                                    <span>AIFF 2026 Film Festival</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/10">May 16-17</span>
                                 </div>
                                 <div class="flex items-center md:justify-end gap-2">
-                                    <span>颁奖典礼 · 影片首映 · 观众互动</span>
+                                    <span>Award Ceremony · Film Premiere · Audience Q&A</span>
                                 </div>
                             </div>
                         </div>
@@ -602,9 +601,9 @@ app.get('/', (c) => {
                             <i class="fas fa-star text-white text-sm"></i>
                         </div>
                         <div class="flex-1 md:pl-12 pl-12">
-                            <div class="inline-block px-4 py-1 rounded-full bg-cyber-green/20 text-cyber-green text-sm mb-2">特别联动</div>
-                            <h3 class="text-2xl font-bold text-white mb-2">北影节联动 BJIFF Connection</h3>
-                            <p class="text-white/60">优胜团队将被推荐参加北京国际电影节黑客松决赛</p>
+                            <div class="inline-block px-4 py-1 rounded-full bg-cyber-green/20 text-cyber-green text-sm mb-2">Special</div>
+                            <h3 class="text-2xl font-bold text-white mb-2">BJIFF Connection</h3>
+                            <p class="text-white/60">Winning teams will be recommended for Beijing International Film Festival Hackathon Finals</p>
                         </div>
                     </div>
                 </div>
@@ -618,9 +617,9 @@ app.get('/', (c) => {
             <!-- Section Header -->
             <div class="text-center mb-16">
                 <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4">
-                    <span class="gradient-text">专业工作坊</span>
+                    <span class="gradient-text">Professional Workshops</span>
                 </h2>
-                <p class="text-white/60 text-lg max-w-2xl mx-auto">三场系统培训，从零基础到 AI 电影创作者</p>
+                <p class="text-white/60 text-lg max-w-2xl mx-auto">Three systematic training sessions, from beginner to AI filmmaker</p>
             </div>
             
             <!-- Workshop Cards -->
@@ -631,30 +630,30 @@ app.get('/', (c) => {
                     <div class="p-6 md:p-8">
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-sm text-cyber-blue font-semibold">Workshop I</span>
-                            <span class="px-3 py-1 rounded-full bg-cyber-blue/20 text-cyber-blue text-sm">3月1日</span>
+                            <span class="px-3 py-1 rounded-full bg-cyber-blue/20 text-cyber-blue text-sm">Mar 1</span>
                         </div>
-                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">AI 技术基础</h3>
-                        <p class="text-white/60 mb-6">掌握核心 AI 模型与生成工具的基本操作</p>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">AI Technical Basics</h3>
+                        <p class="text-white/60 mb-6">Master the fundamentals of core AI models and generation tools</p>
                         
                         <div class="space-y-3 mb-6">
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check-circle text-cyber-blue"></i>
-                                <span>生成式 AI 模型介绍</span>
+                                <span>Introduction to Generative AI Models</span>
                             </div>
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check-circle text-cyber-blue"></i>
-                                <span>图像/视频生成工具实操</span>
+                                <span>Image/Video Generation Tools Practice</span>
                             </div>
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check-circle text-cyber-blue"></i>
-                                <span>Prompt 工程基础</span>
+                                <span>Prompt Engineering Fundamentals</span>
                             </div>
                         </div>
                         
                         <div class="pt-4 border-t border-white/10">
                             <div class="flex items-center gap-2 text-sm text-white/50">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <span>线下/混合模式</span>
+                                <span>Offline / Hybrid Mode</span>
                             </div>
                         </div>
                     </div>
@@ -666,30 +665,30 @@ app.get('/', (c) => {
                     <div class="p-6 md:p-8">
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-sm text-cyber-purple font-semibold">Workshop II</span>
-                            <span class="px-3 py-1 rounded-full bg-cyber-purple/20 text-cyber-purple text-sm">3月8日</span>
+                            <span class="px-3 py-1 rounded-full bg-cyber-purple/20 text-cyber-purple text-sm">Mar 8</span>
                         </div>
-                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">进阶工作流</h3>
-                        <p class="text-white/60 mb-6">学习 AIGC 创作流程与电影制作结构</p>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">Advanced Workflow</h3>
+                        <p class="text-white/60 mb-6">Learn AIGC creation processes and film production structure</p>
                         
                         <div class="space-y-3 mb-6">
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check-circle text-cyber-purple"></i>
-                                <span>完整创作工作流搭建</span>
+                                <span>Building Complete Creative Workflows</span>
                             </div>
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check-circle text-cyber-purple"></i>
-                                <span>AI 辅助剪辑与后期</span>
+                                <span>AI-Assisted Editing & Post-Production</span>
                             </div>
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check-circle text-cyber-purple"></i>
-                                <span>音效与配乐生成</span>
+                                <span>Sound Effects & Music Generation</span>
                             </div>
                         </div>
                         
                         <div class="pt-4 border-t border-white/10">
                             <div class="flex items-center gap-2 text-sm text-white/50">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <span>线下/混合模式</span>
+                                <span>Offline / Hybrid Mode</span>
                             </div>
                         </div>
                     </div>
@@ -701,30 +700,30 @@ app.get('/', (c) => {
                     <div class="p-6 md:p-8">
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-sm text-cyber-pink font-semibold">Workshop III</span>
-                            <span class="px-3 py-1 rounded-full bg-cyber-pink/20 text-cyber-pink text-sm">3月15日</span>
+                            <span class="px-3 py-1 rounded-full bg-cyber-pink/20 text-cyber-pink text-sm">Mar 15</span>
                         </div>
-                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">创意叙事与选拔</h3>
-                        <p class="text-white/60 mb-6">故事构建、视觉设计与团队选拔</p>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-3">Creative Storytelling</h3>
+                        <p class="text-white/60 mb-6">Story construction, visual design, and team selection</p>
                         
                         <div class="space-y-3 mb-6">
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check-circle text-cyber-pink"></i>
-                                <span>故事构思与叙事技巧</span>
+                                <span>Story Conception & Narrative Techniques</span>
                             </div>
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check-circle text-cyber-pink"></i>
-                                <span>视觉风格设计</span>
+                                <span>Visual Style Design</span>
                             </div>
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check-circle text-cyber-pink"></i>
-                                <span>团队组建与选拔</span>
+                                <span>Team Formation & Selection</span>
                             </div>
                         </div>
                         
                         <div class="pt-4 border-t border-white/10">
                             <div class="flex items-center gap-2 text-sm text-white/50">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <span>线下/混合模式</span>
+                                <span>Offline / Hybrid Mode</span>
                             </div>
                         </div>
                     </div>
@@ -733,23 +732,23 @@ app.get('/', (c) => {
             
             <!-- Mentors Section -->
             <div class="mt-16 text-center">
-                <h3 class="text-xl md:text-2xl font-bold text-white mb-8">导师阵容</h3>
+                <h3 class="text-xl md:text-2xl font-bold text-white mb-8">Mentor Lineup</h3>
                 <div class="flex flex-wrap justify-center gap-4 md:gap-8">
                     <div class="px-6 py-3 rounded-full bg-white/5 border border-white/10">
                         <i class="fas fa-briefcase text-cyber-blue mr-2"></i>
-                        <span class="text-white/80">科技公司技术负责人</span>
+                        <span class="text-white/80">Tech Company Executives</span>
                     </div>
                     <div class="px-6 py-3 rounded-full bg-white/5 border border-white/10">
                         <i class="fas fa-lightbulb text-cyber-purple mr-2"></i>
-                        <span class="text-white/80">企业创意总监</span>
+                        <span class="text-white/80">Creative Directors</span>
                     </div>
                     <div class="px-6 py-3 rounded-full bg-white/5 border border-white/10">
                         <i class="fas fa-university text-cyber-pink mr-2"></i>
-                        <span class="text-white/80">高校教授</span>
+                        <span class="text-white/80">University Professors</span>
                     </div>
                     <div class="px-6 py-3 rounded-full bg-white/5 border border-white/10">
                         <i class="fas fa-video text-cyber-green mr-2"></i>
-                        <span class="text-white/80">AIGC 独立创作者</span>
+                        <span class="text-white/80">AIGC Indie Creators</span>
                     </div>
                 </div>
             </div>
@@ -768,9 +767,9 @@ app.get('/', (c) => {
             <!-- Section Header -->
             <div class="text-center mb-16">
                 <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4">
-                    <span class="gradient-text">36小时黑客松</span>
+                    <span class="gradient-text">36-Hour Hackathon</span>
                 </h2>
-                <p class="text-white/60 text-lg">限时、限主题、无限创意</p>
+                <p class="text-white/60 text-lg">Limited time, themed challenge, unlimited creativity</p>
             </div>
             
             <!-- Main Info Card -->
@@ -789,8 +788,8 @@ app.get('/', (c) => {
                                         <i class="fas fa-clock text-cyber-blue text-xl"></i>
                                     </div>
                                     <div>
-                                        <h4 class="font-semibold text-white text-lg">36小时连续创作</h4>
-                                        <p class="text-white/60">2026年3月28日 - 29日</p>
+                                        <h4 class="font-semibold text-white text-lg">36 Hours Non-Stop Creation</h4>
+                                        <p class="text-white/60">March 28-29, 2026</p>
                                     </div>
                                 </div>
                                 
@@ -799,7 +798,7 @@ app.get('/', (c) => {
                                         <i class="fas fa-building text-cyber-purple text-xl"></i>
                                     </div>
                                     <div>
-                                        <h4 class="font-semibold text-white text-lg">香港科技大学校园</h4>
+                                        <h4 class="font-semibold text-white text-lg">HKUST Campus</h4>
                                         <p class="text-white/60">Tsang Shiu Tim Art Hall (G017)</p>
                                     </div>
                                 </div>
@@ -809,8 +808,8 @@ app.get('/', (c) => {
                                         <i class="fas fa-users text-cyber-pink text-xl"></i>
                                     </div>
                                     <div>
-                                        <h4 class="font-semibold text-white text-lg">精英团队竞技</h4>
-                                        <p class="text-white/60">约10支从工作坊选拔的优秀团队</p>
+                                        <h4 class="font-semibold text-white text-lg">Elite Team Competition</h4>
+                                        <p class="text-white/60">~10 teams selected from workshops</p>
                                     </div>
                                 </div>
                             </div>
@@ -824,24 +823,24 @@ app.get('/', (c) => {
                             
                             <div class="p-6 rounded-2xl bg-gradient-to-br from-cyber-blue/10 via-cyber-purple/10 to-cyber-pink/10 border border-white/10 mb-6">
                                 <p class="text-xl md:text-2xl font-bold text-white mb-2">
-                                    「AI 镜观香港」
+                                    "AI Mirroring Hong Kong"
                                 </p>
-                                <p class="text-white/70">青年视角中的城市叙事</p>
+                                <p class="text-white/70">Urban Narratives through Youth Perspective</p>
                             </div>
                             
                             <p class="text-white/60 mb-6">
-                                以青年独特的视角，运用 AI 技术，讲述属于香港这座城市的故事。主题将在比赛当天正式公布具体方向。
+                                Using youth's unique perspective and AI technology to tell stories that belong to Hong Kong. The specific direction will be announced on competition day.
                             </p>
                             
                             <div class="flex flex-wrap gap-3">
                                 <span class="px-4 py-2 rounded-full bg-white/10 text-white/70 text-sm">
-                                    <i class="fas fa-city mr-2"></i>城市文化
+                                    <i class="fas fa-city mr-2"></i>Urban Culture
                                 </span>
                                 <span class="px-4 py-2 rounded-full bg-white/10 text-white/70 text-sm">
-                                    <i class="fas fa-heart mr-2"></i>青年视角
+                                    <i class="fas fa-heart mr-2"></i>Youth Voice
                                 </span>
                                 <span class="px-4 py-2 rounded-full bg-white/10 text-white/70 text-sm">
-                                    <i class="fas fa-robot mr-2"></i>AI 创新
+                                    <i class="fas fa-robot mr-2"></i>AI Innovation
                                 </span>
                             </div>
                         </div>
@@ -855,24 +854,24 @@ app.get('/', (c) => {
                     <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-trophy text-white text-2xl"></i>
                     </div>
-                    <h4 class="text-xl font-bold text-white mb-2">电影节展映</h4>
-                    <p class="text-white/60">获奖作品将在 5 月 AIFF 电影节正式展映</p>
+                    <h4 class="text-xl font-bold text-white mb-2">Film Festival Screening</h4>
+                    <p class="text-white/60">Winning films will be screened at May's AIFF Film Festival</p>
                 </div>
                 
                 <div class="card-hover p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 text-center">
                     <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyber-blue to-cyan-400 flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-medal text-white text-2xl"></i>
                     </div>
-                    <h4 class="text-xl font-bold text-white mb-2">颁奖典礼</h4>
-                    <p class="text-white/60">现场颁奖，与业界专家面对面交流</p>
+                    <h4 class="text-xl font-bold text-white mb-2">Award Ceremony</h4>
+                    <p class="text-white/60">On-site awards and networking with industry experts</p>
                 </div>
                 
                 <div class="card-hover p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 text-center">
                     <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyber-pink to-rose-400 flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-plane text-white text-2xl"></i>
                     </div>
-                    <h4 class="text-xl font-bold text-white mb-2">北京决赛</h4>
-                    <p class="text-white/60">优胜团队推荐参加北影节黑客松决赛</p>
+                    <h4 class="text-xl font-bold text-white mb-2">BJIFF Finals</h4>
+                    <p class="text-white/60">Winners recommended for Beijing Film Festival Hackathon Finals</p>
                 </div>
             </div>
         </div>
@@ -884,25 +883,25 @@ app.get('/', (c) => {
             <!-- Section Header -->
             <div class="text-center mb-16">
                 <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4">
-                    <span class="gradient-text">合作伙伴</span>
+                    <span class="gradient-text">Partners & Sponsors</span>
                 </h2>
-                <p class="text-white/60 text-lg">感谢以下机构的大力支持</p>
+                <p class="text-white/60 text-lg">Thank you for your generous support</p>
             </div>
             
             <!-- Organizers -->
             <div class="mb-16">
-                <h3 class="text-center text-white/50 text-sm uppercase tracking-wider mb-8">主办单位</h3>
+                <h3 class="text-center text-white/50 text-sm uppercase tracking-wider mb-8">Organizers</h3>
                 <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
                     <div class="p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-cyber-blue/50 transition-colors">
                         <div class="h-12 flex items-center justify-center">
                             <span class="text-white font-bold text-lg">HKUST</span>
-                            <span class="text-white/60 ml-2">香港科技大学</span>
+                            <span class="text-white/60 ml-2">Hong Kong University of Science and Technology</span>
                         </div>
                     </div>
                     <div class="p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-cyber-purple/50 transition-colors">
                         <div class="h-12 flex items-center justify-center">
                             <span class="text-white font-bold text-lg">AMC</span>
-                            <span class="text-white/60 ml-2">艺术与机器创意部</span>
+                            <span class="text-white/60 ml-2">Division of Arts and Machine Creativity</span>
                         </div>
                     </div>
                 </div>
@@ -910,7 +909,7 @@ app.get('/', (c) => {
             
             <!-- Partners -->
             <div class="mb-16">
-                <h3 class="text-center text-white/50 text-sm uppercase tracking-wider mb-8">合作伙伴 & 赞助商</h3>
+                <h3 class="text-center text-white/50 text-sm uppercase tracking-wider mb-8">Partners & Sponsors</h3>
                 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
                     <div class="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-cyber-blue/50 transition-colors flex items-center justify-center h-20">
                         <span class="text-white/80 font-semibold">Google</span>
@@ -919,31 +918,31 @@ app.get('/', (c) => {
                         <span class="text-white/80 font-semibold">Tapnow</span>
                     </div>
                     <div class="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-cyber-pink/50 transition-colors flex items-center justify-center h-20">
-                        <span class="text-white/80 font-semibold">可灵 Kling</span>
+                        <span class="text-white/80 font-semibold">Kling AI</span>
                     </div>
                     <div class="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-cyber-green/50 transition-colors flex items-center justify-center h-20">
-                        <span class="text-white/80 font-semibold">腾讯</span>
+                        <span class="text-white/80 font-semibold">Tencent</span>
                     </div>
                     <div class="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-cyber-blue/50 transition-colors flex items-center justify-center h-20">
-                        <span class="text-white/80 font-semibold">浙江卫视</span>
+                        <span class="text-white/80 font-semibold">Zhejiang TV</span>
                     </div>
                     <div class="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-cyber-purple/50 transition-colors flex items-center justify-center h-20">
-                        <span class="text-white/80 font-semibold">北影节</span>
+                        <span class="text-white/80 font-semibold">BJIFF</span>
                     </div>
                 </div>
             </div>
             
             <!-- Support -->
             <div>
-                <h3 class="text-center text-white/50 text-sm uppercase tracking-wider mb-8">平台支持</h3>
+                <h3 class="text-center text-white/50 text-sm uppercase tracking-wider mb-8">Platform Support</h3>
                 <div class="flex flex-wrap justify-center gap-6">
                     <div class="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 flex items-center gap-3">
                         <i class="fab fa-discord text-2xl text-indigo-400"></i>
-                        <span class="text-white/80">Discord 技术社区</span>
+                        <span class="text-white/80">Discord Tech Community</span>
                     </div>
                     <div class="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 flex items-center gap-3">
                         <i class="fab fa-whatsapp text-2xl text-green-400"></i>
-                        <span class="text-white/80">WhatsApp 官方通知</span>
+                        <span class="text-white/80">WhatsApp Official Updates</span>
                     </div>
                     <div class="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 flex items-center gap-3">
                         <i class="fas fa-film text-2xl text-cyber-blue"></i>
@@ -965,9 +964,9 @@ app.get('/', (c) => {
             <!-- Section Header -->
             <div class="text-center mb-12">
                 <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4">
-                    <span class="gradient-text">立即报名</span>
+                    <span class="gradient-text">Register Now</span>
                 </h2>
-                <p class="text-white/60 text-lg">加入我们，开启 AI 电影创作之旅</p>
+                <p class="text-white/60 text-lg">Join us and start your AI filmmaking journey</p>
             </div>
             
             <!-- Registration Card -->
@@ -977,24 +976,24 @@ app.get('/', (c) => {
                     <div class="mb-10">
                         <h3 class="text-xl font-bold text-white mb-4">
                             <i class="fas fa-user-check text-cyber-blue mr-2"></i>
-                            参赛资格
+                            Eligibility
                         </h3>
                         <div class="grid md:grid-cols-2 gap-4">
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check text-cyber-green"></i>
-                                <span>香港 K12 在校学生</span>
+                                <span>K12 students enrolled in Hong Kong</span>
                             </div>
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check text-cyber-green"></i>
-                                <span>对 AI 与电影创作感兴趣</span>
+                                <span>Interested in AI and filmmaking</span>
                             </div>
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check text-cyber-green"></i>
-                                <span>能够参加三场工作坊培训</span>
+                                <span>Available for all three workshops</span>
                             </div>
                             <div class="flex items-center gap-3 text-white/70">
                                 <i class="fas fa-check text-cyber-green"></i>
-                                <span>自带笔记本电脑参赛</span>
+                                <span>Bring your own laptop to compete</span>
                             </div>
                         </div>
                     </div>
@@ -1003,29 +1002,29 @@ app.get('/', (c) => {
                     <div class="mb-10">
                         <h3 class="text-xl font-bold text-white mb-4">
                             <i class="fas fa-list-ol text-cyber-purple mr-2"></i>
-                            报名流程
+                            Registration Process
                         </h3>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="text-center">
                                 <div class="w-12 h-12 rounded-full bg-cyber-blue/20 flex items-center justify-center mx-auto mb-3">
                                     <span class="font-orbitron font-bold text-cyber-blue">1</span>
                                 </div>
-                                <h4 class="font-semibold text-white mb-1">工作坊报名</h4>
-                                <p class="text-sm text-white/60">通过 Luma 平台报名工作坊</p>
+                                <h4 class="font-semibold text-white mb-1">Workshop Sign-up</h4>
+                                <p class="text-sm text-white/60">Register for workshops via Luma</p>
                             </div>
                             <div class="text-center">
                                 <div class="w-12 h-12 rounded-full bg-cyber-purple/20 flex items-center justify-center mx-auto mb-3">
                                     <span class="font-orbitron font-bold text-cyber-purple">2</span>
                                 </div>
-                                <h4 class="font-semibold text-white mb-1">完成培训</h4>
-                                <p class="text-sm text-white/60">参加三场工作坊系统学习</p>
+                                <h4 class="font-semibold text-white mb-1">Complete Training</h4>
+                                <p class="text-sm text-white/60">Attend all three workshop sessions</p>
                             </div>
                             <div class="text-center">
                                 <div class="w-12 h-12 rounded-full bg-cyber-pink/20 flex items-center justify-center mx-auto mb-3">
                                     <span class="font-orbitron font-bold text-cyber-pink">3</span>
                                 </div>
-                                <h4 class="font-semibold text-white mb-1">团队选拔</h4>
-                                <p class="text-sm text-white/60">优秀学员组队参加主赛</p>
+                                <h4 class="font-semibold text-white mb-1">Team Selection</h4>
+                                <p class="text-sm text-white/60">Top participants form teams for main event</p>
                             </div>
                         </div>
                     </div>
@@ -1034,11 +1033,11 @@ app.get('/', (c) => {
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="https://lu.ma/kvbofeuq" target="_blank" class="neon-btn px-8 py-4 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-full font-bold text-lg text-center hover:shadow-lg hover:shadow-cyber-blue/50 transition-all transform hover:scale-105">
                             <i class="fas fa-external-link-alt mr-2"></i>
-                            Luma 报名入口
+                            Register on Luma
                         </a>
                         <a href="mailto:hackathon@aiff.hkust.edu.hk" class="px-8 py-4 border-2 border-white/30 rounded-full font-bold text-lg text-center hover:bg-white/10 hover:border-cyber-blue transition-all">
                             <i class="fas fa-envelope mr-2"></i>
-                            联系我们
+                            Contact Us
                         </a>
                     </div>
                 </div>
@@ -1046,14 +1045,14 @@ app.get('/', (c) => {
             
             <!-- FAQ Quick Links -->
             <div class="mt-12 text-center">
-                <p class="text-white/60 mb-4">有疑问？</p>
+                <p class="text-white/60 mb-4">Got questions?</p>
                 <div class="flex flex-wrap justify-center gap-4">
                     <a href="#" class="text-cyber-blue hover:text-cyber-purple transition-colors">
-                        <i class="fab fa-discord mr-2"></i>加入 Discord 社区
+                        <i class="fab fa-discord mr-2"></i>Join Discord Community
                     </a>
                     <span class="text-white/30">|</span>
                     <a href="#" class="text-cyber-blue hover:text-cyber-purple transition-colors">
-                        <i class="fab fa-whatsapp mr-2"></i>WhatsApp 咨询
+                        <i class="fab fa-whatsapp mr-2"></i>WhatsApp Support
                     </a>
                 </div>
             </div>
@@ -1075,7 +1074,7 @@ app.get('/', (c) => {
                         </div>
                     </div>
                     <p class="text-white/60 mb-4 max-w-md">
-                        香港科技大学 AI 电影节黑客松，面向 K12 学生的 36 小时 AI 电影创作挑战赛。
+                        HKUST AI Film Festival Hackathon - A 36-hour AI filmmaking challenge designed for K12 students in Hong Kong.
                     </p>
                     <div class="flex space-x-4">
                         <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-cyber-blue/20 transition-colors">
@@ -1088,26 +1087,26 @@ app.get('/', (c) => {
                             <i class="fab fa-discord text-white/70"></i>
                         </a>
                         <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-cyber-blue/20 transition-colors">
-                            <i class="fab fa-weixin text-white/70"></i>
+                            <i class="fab fa-linkedin text-white/70"></i>
                         </a>
                     </div>
                 </div>
                 
                 <!-- Quick Links -->
                 <div>
-                    <h4 class="font-semibold text-white mb-4">快速链接</h4>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
                     <ul class="space-y-2">
-                        <li><a href="#about" class="text-white/60 hover:text-cyber-blue transition-colors">关于活动</a></li>
-                        <li><a href="#timeline" class="text-white/60 hover:text-cyber-blue transition-colors">时间线</a></li>
-                        <li><a href="#workshops" class="text-white/60 hover:text-cyber-blue transition-colors">工作坊</a></li>
-                        <li><a href="#hackathon" class="text-white/60 hover:text-cyber-blue transition-colors">主赛事</a></li>
-                        <li><a href="#register" class="text-white/60 hover:text-cyber-blue transition-colors">立即报名</a></li>
+                        <li><a href="#about" class="text-white/60 hover:text-cyber-blue transition-colors">About</a></li>
+                        <li><a href="#timeline" class="text-white/60 hover:text-cyber-blue transition-colors">Timeline</a></li>
+                        <li><a href="#workshops" class="text-white/60 hover:text-cyber-blue transition-colors">Workshops</a></li>
+                        <li><a href="#hackathon" class="text-white/60 hover:text-cyber-blue transition-colors">Hackathon</a></li>
+                        <li><a href="#register" class="text-white/60 hover:text-cyber-blue transition-colors">Register</a></li>
                     </ul>
                 </div>
                 
                 <!-- Contact -->
                 <div>
-                    <h4 class="font-semibold text-white mb-4">联系方式</h4>
+                    <h4 class="font-semibold text-white mb-4">Contact</h4>
                     <ul class="space-y-2">
                         <li class="text-white/60">
                             <i class="fas fa-envelope mr-2 text-cyber-blue"></i>
@@ -1115,7 +1114,7 @@ app.get('/', (c) => {
                         </li>
                         <li class="text-white/60">
                             <i class="fas fa-map-marker-alt mr-2 text-cyber-blue"></i>
-                            香港科技大学
+                            HKUST, Clear Water Bay, Hong Kong
                         </li>
                     </ul>
                 </div>
