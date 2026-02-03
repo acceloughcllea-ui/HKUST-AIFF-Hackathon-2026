@@ -1035,7 +1035,7 @@ app.get('/', (c) => {
                             <i class="fas fa-external-link-alt mr-2"></i>
                             Register on Luma
                         </a>
-                        <a href="mailto:hackathon@aiff.hkust.edu.hk" class="px-8 py-4 border-2 border-white/30 rounded-full font-bold text-lg text-center hover:bg-white/10 hover:border-cyber-blue transition-all">
+                        <a href="mailto:hkustaiff@ust.hk" class="px-8 py-4 border-2 border-white/30 rounded-full font-bold text-lg text-center hover:bg-white/10 hover:border-cyber-blue transition-all">
                             <i class="fas fa-envelope mr-2"></i>
                             Contact Us
                         </a>
@@ -1110,7 +1110,7 @@ app.get('/', (c) => {
                     <ul class="space-y-2">
                         <li class="text-white/60">
                             <i class="fas fa-envelope mr-2 text-cyber-blue"></i>
-                            hackathon@aiff.hkust.edu.hk
+                            hkustaiff@ust.hk
                         </li>
                         <li class="text-white/60">
                             <i class="fas fa-map-marker-alt mr-2 text-cyber-blue"></i>
